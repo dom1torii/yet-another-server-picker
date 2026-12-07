@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/user"
 	"path/filepath"
+	"runtime"
 
 	"github.com/dom1torii/yet-another-server-picker/internal/platform/perms"
 )
@@ -29,9 +30,32 @@ func GetHomeDir() string {
 	return usr.HomeDir
 }
 
+func GetStateDir() string {
+	var stateDir string
+
+	if runtime.GOOS == "windows" {
+		// windows not tested
+		stateDir = os.Getenv("LOCALAPPDATA")
+
+		if stateDir == "" {
+			stateDir = filepath.Join(GetHomeDir(), "AppData", "Local")
+		}
+
+		return stateDir
+	} else {
+		stateDir = os.Getenv("XDG_STATE_HOME")
+
+		if stateDir == "" {
+			stateDir = filepath.Join(GetHomeDir(), ".local", "state")
+		}
+	}
+
+	return stateDir
+}
+
 func EnsureDirectory(path string) {
 	dir := filepath.Dir(path)
-	if err := os.MkdirAll(dir, 0755); err != nil {
+	if err := os.MkdirAll(dir, 0o755); err != nil {
 		log.Fatalln("Failed to create directory: ", err)
 	}
 

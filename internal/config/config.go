@@ -50,8 +50,10 @@ func Init() *Config {
 	configDir := filepath.Join(homeDir, ".config", "yasp")
 	configFile := filepath.Join(configDir, "config.toml")
 
-	defaultIpsPath := filepath.Join(homeDir, "yasp_ips.txt")
-	defaultLogPath := filepath.Join(homeDir, "yasp.log")
+	stateDir := fs.GetStateDir()
+
+	defaultIpsPath := filepath.Join(stateDir, "yasp", "ips.txt")
+	defaultLogPath := filepath.Join(stateDir, "yasp", "yasp.log")
 
 	fs.EnsureDirectory(configFile)
 
@@ -65,8 +67,8 @@ func Init() *Config {
 	}
 
 	onlyGlobal := pflag.BoolP("onlyglobal", "g", false, "Only show servers from global version of the game")
-	ipsPath := pflag.StringP("ipspath", "i", getFlag(cfg.Ips.Path, defaultIpsPath), "Specify custom ips path path. Default path: {homedir}/yasp_ips.txt")
-	logFlag := pflag.BoolP("log", "l", cfg.Log.Enabled, "Enable logging. Default path: {homedir}/yasp.log")
+	ipsPath := pflag.StringP("ipspath", "i", getFlag(cfg.Ips.Path, defaultIpsPath), "Specify custom ips path path. Default path: $XDG_STATE_DIR/yasp/ips.txt")
+	logFlag := pflag.BoolP("log", "l", cfg.Log.Enabled, "Enable logging. Default path: $XDG_STATE_DIR/yasp/yasp.log")
 	logPath := pflag.String("logpath", getFlag(cfg.Log.Path, defaultLogPath), "Specify custom log file path.")
 
 	listRelays := pflag.Bool("listrelays", false, "List available relays")
@@ -125,7 +127,7 @@ func Init() *Config {
 }
 
 func initLogger(loc string) {
-	f, err := os.OpenFile(loc, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0644)
+	f, err := os.OpenFile(loc, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644)
 	if err != nil {
 		log.Fatalln("Failed to open log file: ", err)
 	}
@@ -150,7 +152,7 @@ func defaultConfig(path, defaultIps, defaultLog string) {
 		"path = \"" + defaultLog + "\"",
 	}, "\n"))
 
-	if err := os.WriteFile(path, content, 0644); err != nil {
+	if err := os.WriteFile(path, content, 0o644); err != nil {
 		log.Fatalln("Failed to write default config: ", err)
 	}
 }
