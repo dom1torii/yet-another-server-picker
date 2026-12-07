@@ -28,6 +28,7 @@
               gotools
               git
               nixfmt
+              goreleaser
             ];
           };
         }
