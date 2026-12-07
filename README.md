@@ -26,6 +26,10 @@ Releases are available for Windows and Linux on the [releases page](https://gith
 paru -S yasp-bin
 ```
 
+#### Nix
+
+Just use [flake.nix](https://github.com/dom1torii/yet-another-server-picker/blob/main/flake.nix)
+
 #### Build and install
 
 1. Install [GoLang](https://go.dev/doc/install) and [Go-Task](https://taskfile.dev/docs/installation)  
