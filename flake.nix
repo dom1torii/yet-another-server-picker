@@ -81,6 +81,9 @@
 
             shellHook = ''
               export CGO_ENABLED=0
+              export PATH="$PATH:$(go env GOPATH)/bin"
+
+              go install github.com/akavel/rsrc@latest
             '';
           };
         }
