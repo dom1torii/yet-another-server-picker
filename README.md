@@ -72,11 +72,11 @@ Default config would look something like this:
 show_perfectworld = true
 
 [ips]
-path = "/home/username/yasp_ips.txt"
+path = "/home/username/.local/state/ips.txt"
 
 [logging]
 enabled = false
-path = "/home/username/yasp.log"
+path = "/home/username/.local/state/yasp.log"
 ```
 
 Explaination:  
